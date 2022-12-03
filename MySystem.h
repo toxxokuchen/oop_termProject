@@ -1,11 +1,5 @@
 #pragma once
-#include <iostream>
-#include <fstream>
-#include <string>
-#include <vector>
-#include <regex>
-#include <exception>
-using namespace std;
+#include "pgm.h"
 
 
 class MySystem
@@ -21,7 +15,8 @@ class MyException :MySystem {
 };
 
 class Data :MySystem {
-
+public:
+	virtual string getData();
 };
 
 class User :Data {
@@ -32,9 +27,10 @@ private:
 public:
 	User();
 	string getID();
-	void setPW();
-	bool isPWtrue();
+	void setPW(string pw);
+	bool isPWtrue(string pw);
 	virtual string saveUser();
+	string getData();
 	~User();
 };
 
@@ -46,9 +42,10 @@ private:
 public:
 	Viewer();
 	void lentMovie(Movie& mov);
-	void showLentList();
+	void lentList();
 	string saveUser();
 	void writeReview();
+	string getData();
 	~Viewer();
 };
 
@@ -69,6 +66,7 @@ public:
 	void setPrice();
 	void showRate();
 	void deleteRate(int i);
+	string getData();
 
 	string saveUser();
 };
@@ -81,10 +79,28 @@ private:
 	vector<string> actor;
 	vector<string>::iterator actorPtr;
 	int price;
-	vector<double> rate;
-	friend class Admin;
+	vector<double> rate; private:
+		string title;
+		string director;
+		int releaseYear;
+		vector<string> actor;
+		vector<string>::iterator actorPtr;
+		int price;
+		vector<double> rate;
+
+		void setTitle(string s);
+		void setDirector(string s);
+		void setReleaseYear(int i);
+		void showActorVector(vector<string>& a);
+		void setActor(int i);
+		void deleteActor(int i);
+		void setPrice(int i);
+		void showRate(double f);
+		void deleteRate(int i);
+
+		friend class Admin;
 public:
-	Movie(string t, string d, int rYear, int act,int p);
+	Movie();
 	string getTitle();
 	string getDirector();
 	int getReleaseYear();
@@ -93,6 +109,7 @@ public:
 	double getAverageRate();
 	void setRate();
 	string saveMovie();
+	string getData();
 	
 	~Movie();
 
