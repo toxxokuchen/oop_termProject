@@ -1,0 +1,2 @@
+Movie Name,release Date,Director,[Main actors],Price,
+Collateral,2004,Michael Mann,[Tom Cruise/Jamie Fox],3000,
