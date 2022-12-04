@@ -1,3 +1,4 @@
+#pragma once
 #include "MySystem.h"
 
 
@@ -15,8 +16,89 @@ class MyException :MySystem {
 
 class Data {
 public:
+	Data(){}
 	virtual string getData(){}
 };
+
+class Movie :Data {
+private:
+	string title;
+	string director;
+	int releaseYear;
+	vector<string> actor;
+	vector<string>::iterator actorPtr;
+	int price;
+	vector<double> rate;
+	vector<double>::iterator ratePtr;
+
+	void setTitle(string s) {
+		this->title = s;
+	}
+	void setDirector(string s) {
+		this->director = s;
+	}
+	void setReleaseYear(int i) {
+		this->releaseYear = i;
+	}
+	void setActor(vector<string> s) {
+		this->actor = s;
+	}
+	void deleteActor(int i) {
+		this->actor.erase(actor.begin() + i);
+	}
+	void setPrice(int i) {
+		this->price = i;
+	}
+	void deleteRate(int i) {
+		this->rate.erase(rate.begin() + i);
+	}
+	friend class Admin;
+
+public:
+	Movie() {
+		actorPtr = actor.begin();
+		ratePtr = rate.begin();
+	}
+	string getTitle() {
+		return title;
+	}
+	string getDirector() {
+		return director;
+	}
+	int getReleaseYear() {
+		return releaseYear;
+	}
+	vector<string>& getActor() {
+		return actor;
+	}
+	string getActorString() {
+		string s = "";
+		for (actorPtr = actor.begin(); actorPtr != actor.end(); ++actorPtr) {
+			s += *actorPtr + "/";
+		}
+		return s;
+	}
+	int getPrice() {
+		return price;
+	}
+	double getAverageRate() {
+		double sum = 0;
+		for (ratePtr = rate.begin(); ratePtr != rate.end(); ++ratePtr) {
+			sum += *ratePtr;
+		}
+		return sum;
+	}
+	void setRate(double r) {
+		rate.push_back(r);
+	}
+	string getData() {
+		return (__super::getData()) + ',' + title + ',' + director + ',' + ("" + releaseYear) + ',' + getActorString() + ',' + ("" + price) + ',' + '\n';
+	}
+
+
+
+};
+
 
 class User :Data {
 private:
@@ -25,19 +107,17 @@ private:
 
 public:
 	User() {
-
 	}
 	string getID() {
 		return uid;
 	}
-	void setPW(string pw) {
-		password = pw;
+	void setPW(string pw) { //비밀번호 설정
+		this->password = pw;
 	}
-	bool isPWtrue(string pw) {
-		return (password == pw);
+	bool isPWtrue(string pw) { //입력한 비밀번호가 참인지 거짓인지 리턴
 		return (password == pw);
 	}
-	string getData() {
+	string getData() { //파일출력용 문자열 생성
 		return uid + "," + password;
 	}
 	~User() {}
@@ -45,12 +125,12 @@ public:
 
 class Viewer :User {
 private:
-	char membership;
+	char membership; //멤버쉽
 	vector<Movie*> lentMovieList;
-	vector<Movie*>::iterator moviePtr;
+	vector<Movie*>::iterator moviePtr; //빌린 영화를 참조형으로 저장하는 벡터와 반복자.
 public:
 	Viewer() {
-
+		moviePtr = lentMovieList.begin();
 	}
 	void lentMovie(Movie& mov) {
 		lentMovieList.push_back(&mov);
@@ -60,7 +140,7 @@ public:
 			cout << (*moviePtr)->getData() << endl;
 		}
 	}
-	void writeReview();
+	//void writeReview();
 	string getData() {
 		return __super::getData() + "," + membership + "," + lentList();
 	}
@@ -73,55 +153,17 @@ const static class Admin :User {
 private:
 
 public:
-	void addMovie();
-	void deleteMovie();
-	void getMovie(int i);
-
-	string getData();
-};
-
-class Movie :Data {
-private:
-	string title;
-	string director;
-	int releaseYear;
-	vector<string> actor;
-	vector<string>::iterator actorPtr;
-	int price;
-	vector<double> rate;
-
-	void setTitle(string s);
-	void setDirector(string s);
-	void setReleaseYear(int i);
-	void showActorVector(vector<string>& a);
-	void setActor(int i);
-	void deleteActor(int i);
-	void setPrice(int i);
-	void showRate(double f);
-	void deleteRate(int i);
-
-
-	friend class Admin;
-public:
-	Movie() {
-
+	void addMovie(Movie& mov, vector<Movie>& vec) {
+		vec.push_back(mov);
 	}
-	string getTitle() {
-		return title;
+	void deleteMovie(Movie& mov, vector<Movie>& vec) {
+		vector<Movie>::iterator i = vec.begin();
+		vec.erase(find(vec.begin(), vec.end(), mov));
 	}
-	string getDirector() {
-		return director;
+
+	string getData() {
+		return __super::getData() + ",";
 	}
-	int getReleaseYear();
-	int getActor();
-	int getPrice();
-	double getAverageRate();
-	void setRate();
-	string getData();
-
-	~Movie();
-
-
 };
 
 class Review :Data {
