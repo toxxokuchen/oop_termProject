@@ -1,0 +1,4 @@
+administrator,admin,1234,VIP,0
+kimMinGin,kim,1234,VIP,2,Collateral,Superman
+JoSungHun,jo,1234,VIP,3,Doctor Strange,aa aa,BlackAdam
+ww,d,2,GOLD,0
