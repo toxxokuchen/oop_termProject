@@ -1,9 +1,9 @@
-#pragma once
-
+#ifndef _PGM_H
+#define _PGM_H
 #include <iostream>
 #include <fstream>
 #include <string>
 #include <vector>
-#include <regex>
 #include <exception>
 using namespace std;
+#endif
