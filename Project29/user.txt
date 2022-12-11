@@ -1,0 +1,6 @@
+administrator,admin,1234,VIP,0
+kimMinGin,kim,1234,GOLD,2,Superman,BlackAdam
+JoSungHun,jo,1234,VIP,2,Doctor Strange,±ØÇÑÁ÷¾÷
+hello,1234,1234,SILVER,1,aa aa
+Lee,qwer,qwer,SILVER,0
+Yujin,yu1000,a0000,SILVER,0
