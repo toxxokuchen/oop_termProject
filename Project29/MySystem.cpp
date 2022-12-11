@@ -49,38 +49,38 @@ void System::initObject(fstream& f, vector<vector<string>>& result) {
 
 void System::fileCheck(fstream& f) {
     if (!f.is_open()) {
-        cerr << "fail to open file" << endl;
+        cerr << "파일 열기 실패" << endl;
         exit(1);
     }
 }
 
 void System::MainMenu()
 {
-    cout << "\t<Main Menu>" << endl;
-    cout << "\t1) Login " << endl;
-    cout << "\t2) Join membership " << endl;
+    cout << "\n\t<메인 메뉴>" << endl;
+    cout << "\t1) 로그인 " << endl;
+    cout << "\t2) 회원가입 " << endl;
     cout << endl;
 }
 
 void System::AdminMenu()
 {
-    cout << "\n\t<Admin Menu>" << endl;
-    cout << "\t1) Add movie " << endl;
-    cout << "\t2) Delete movie " << endl;
-    cout << "\t3) Modify membership grade " << endl;
-    cout << "\t4) Print all movie " << endl;
-    cout << "\t5) Print all member " << endl;
-    cout << "\t6) Move to main menu " << endl;
+    cout << "\n\t<관리자 메뉴>" << endl;
+    cout << "\t1) 영화 추가 " << endl;
+    cout << "\t2) 영화 삭제 " << endl;
+    cout << "\t3) 회원 등급 수정 " << endl;
+    cout << "\t4) 모든 영화 정보 출력 " << endl;
+    cout << "\t5) 모든 회원 정보 출력 " << endl;
+    cout << "\t6) 메인 메뉴로 돌아가기 " << endl;
     cout << endl;
 }
 
 void System::Menu()
 {
-    cout << "\n\t<Viewer Menu> logined id: " << viewerArray[loginIndex].getID() << endl;
-    cout << "\t1) View member info " << endl;
-    cout << "\t2) Search movie " << endl;
-    cout << "\t3) Return movie " << endl;
-    cout << "\t4) Move to main menu " << endl;
+    cout << "\n\n\t<회원 메뉴>\n\t환영합니다 " << viewerArray[loginIndex].getID() << " 님!\n" << endl;
+    cout << "\t1) 회원 정보 보기 " << endl;
+    cout << "\t2) 영화 대여 " << endl;
+    cout << "\t3) 영화 반납 " << endl;
+    cout << "\t4) 메인 메뉴로 돌아가기 " << endl;
     cout << endl;
 }
 
@@ -90,10 +90,10 @@ int System::login()
 {
     string id;
     string password;
-    cout << "\tinput id: ";
+    cout << "\t아이디를 입력하세요: ";
     cin >> id;
 
-    cout << "\tinput password: ";
+    cout << "\t비밀번호를 입력하세요: ";
     cin >> password;
 
     int loginStatus = 0;
@@ -188,20 +188,20 @@ void System::addMovie()
     string price;
 
     getchar();
-    cout << "\tinput movie title: ";
+    cout << "\t영화 제목: ";
     getline(cin, title, '\n');
 
-    cout << "\tinput releaseYear: ";
+    cout << "\t개봉년도: ";
     cin >> releaseYear;
 
     getchar();
-    cout << "\tinput director: ";
+    cout << "\t감독: ";
     getline(cin, director, '\n');
 
-    cout << "\tinput actor: ";
+    cout << "\t주연 배우: ";
     getline(cin, actor, '\n');
 
-    cout << "\tinput price: ";
+    cout << "\t가격: ";
     cin >> price;
 
     Movie movie;
@@ -219,7 +219,7 @@ void System::addMovie()
 void System::deleteMovie()
 {
     string movieName;
-    cout << "\tinput movie name for delete: ";
+    cout << "\t삭제할 영화 제목을 입력하세요: ";
     cin >> movieName;
 
 
@@ -236,21 +236,21 @@ void System::deleteMovie()
         saveAllMovieInfo();
     }
     else {
-        cout << "\tmovie is not exist" << endl;
+        cout << "\t해당 영화가 존재하지 않습니다." << endl;
     }
 }
 
 void System::changeMembershipGrade()
 {
     string id;
-    cout << "\tinput user id: ";
+    cout << "\t등급을 바꿀 유저의 아이디를 입력하세요: ";
     cin >> id;
 
     for (int i = 0; i < (int)viewerArray.size(); i++) {
         if (id == viewerArray[i].getID()) {
             char cmd = 0;
             while (!('1' <= cmd && cmd <= '3')) {
-                cout << "select: ";
+                cout << "등급: ";
                 cout << "1) VIP 2) GOLD 3) SILVER\n";
                 cin >> cmd;
             }
@@ -276,16 +276,17 @@ void System::printAllMovieInfo()
 {
     for (int i = 0; i < (int)movieArray.size(); i++) {
         cout << "\t|------------------------------------------|" << endl;
-        cout << "\tmovie title: " << movieArray[i].getTitle() << endl;
-        cout << "\tmovie release year: " << movieArray[i].getReleaseYear() << endl;
-        cout << "\tmovie director: " << movieArray[i].getDirector() << endl;
-        cout << "\tmovie actor: " << movieArray[i].getActor() << endl;
-        cout << "\tmovie price: " << movieArray[i].getPrice() << endl;
-        cout << "\tmovie borrowed: " << movieArray[i].getState() << endl;
+        cout << "\t영화 제목: " << movieArray[i].getTitle() << endl;
+        cout << "\t개봉년도: " << movieArray[i].getReleaseYear() << endl;
+        cout << "\t감독: " << movieArray[i].getDirector() << endl;
+        cout << "\t주연 배우: " << movieArray[i].getActor() << endl;
+        cout << "\t가격: " << movieArray[i].getPrice() << endl;
+        cout << "\t대여 상태: " << movieArray[i].getState() << endl;
         cout << endl;
     }
 
 }
+
 
 void System::saveAllMovieInfo()
 {
@@ -301,14 +302,14 @@ void System::viewMemberInfo()
 {
     for (int i = 0; i < (int)viewerArray.size(); i++) {
         cout << "\t|------------------------------------------|" << endl;
-        cout << "\tuser name: " << viewerArray[i].getName() << endl;
-        cout << "\tuser id: " << viewerArray[i].getID() << endl;
-        cout << "\tuser grade: " << viewerArray[i].getMembership() << endl;
+        cout << "\t회원 이름: " << viewerArray[i].getName() << endl;
+        cout << "\t아이디: " << viewerArray[i].getID() << endl;
+        cout << "\t등급: " << viewerArray[i].getMembership() << endl;
 
         vector<string> getRentList = viewerArray[i].getRentList();
 
         if (getRentList.size() > 1) {
-            cout << "\n\t<Rent List>" << endl;
+            cout << "\n\t<대여 목록>" << endl;
             cout << "\t";
             for (int j = 0; j < (int)getRentList.size(); j++) {
                 cout << getRentList[j] << " ";
@@ -317,6 +318,65 @@ void System::viewMemberInfo()
         }
         cout << endl;
     }
+}
+
+void System::viewMyInfo()
+{
+    for (int i = 0; i < (int)viewerArray.size(); i++) {
+        if (viewerArray[loginIndex].getName() == viewerArray[i].getName()) {
+            cout << "\t|------------------------------------------|" << endl;
+            cout << "\t회원 이름: " << viewerArray[i].getName() << endl;
+            cout << "\t아이디: " << viewerArray[i].getID() << endl;
+            cout << "\t등급: " << viewerArray[i].getMembership() << endl;
+
+            vector<string> getRentList = viewerArray[i].getRentList();
+
+            if (getRentList.size() > 1) {
+                cout << "\n\t<대여 목록>" << endl;
+                cout << "\t";
+                for (int j = 0; j < (int)getRentList.size(); j++) {
+                    cout << getRentList[j] << " ";
+                }
+                cout << endl;
+            }
+            cout << endl;
+        }
+    }
+    cout << "\t회원 정보를 수정하시겠습니까?(Y/N) " << endl;
+    char cmd;
+    cin >> cmd;
+
+    if (cmd == 'y' || cmd == 'Y') {
+        changeMyinfo();
+    }
+}
+
+void System::changeMyinfo()  // 회원정보 수정 -> 구현 미완성
+{
+    ofstream ofs("user.txt");
+    for (int i = 0; i < (int)viewerArray.size(); i++) {
+        if (viewerArray[loginIndex].getName() == viewerArray[i].getName()) {
+            cout << "\t이름을 입력하세요: ";
+            string name;
+            cin >> name;
+
+            cout << "\t아이디를 입력하세요: ";
+            string id;
+            cin >> id;
+
+            cout << "\t비밀번호를 입력하세요: ";
+            string pwd;
+            cin >> pwd;
+
+            Viewer viewer;
+            viewer.setName(name);
+            viewer.setID(id);
+            viewer.setPassword(pwd);
+
+            saveMemberInfo();
+        }
+    }
+    ofs.close();
 }
 
 void System::saveMemberInfo()
@@ -339,7 +399,7 @@ void System::saveMemberInfo()
 void System::searchMovie()
 {
     printAllMovieInfo();
-    cout << "input search movie title " << endl;
+    cout << "검색할 영화 제목을 입력하세요 " << endl;
     getchar();
     string movieTitle;
     getline(cin, movieTitle, '\n');
@@ -348,31 +408,39 @@ void System::searchMovie()
     for (i = 0; i < (int)movieArray.size(); i++) {
         if (movieTitle == movieArray[i].getTitle()) {
             cout << "\t|------------------------------------------|" << endl;
-            cout << "\tmovie title: " << movieArray[i].getTitle() << endl;
-            cout << "\tmovie release year: " << movieArray[i].getReleaseYear() << endl;
-            cout << "\tmovie director: " << movieArray[i].getDirector() << endl;
-            cout << "\tmovie actor: " << movieArray[i].getActor() << endl;
-            cout << "\tmovie price: " << movieArray[i].getPrice() << endl;
-            cout << "\tmovie borrowed: " << movieArray[i].getState() << endl;
+            cout << "\t영화 제목: " << movieArray[i].getTitle() << endl;
+            cout << "\t개봉년도: " << movieArray[i].getReleaseYear() << endl;
+            cout << "\t감독: " << movieArray[i].getDirector() << endl;
+            cout << "\t주연 배우: " << movieArray[i].getActor() << endl;
+            cout << "\t가격: " << movieArray[i].getPrice() << endl;
+            cout << "\t대여 상태: " << movieArray[i].getState() << endl;
 
             if (movieArray[i].getState() == 'y' || movieArray[i].getState() == 'Y') {
 
-                cout << "\tborrow this movie? " << endl;
                 string grade = viewerArray[loginIndex].getMembership();
                 int price = movieArray[i].getPrice();
 
+                // silver - 할인률 없음, gold - 10% 할인, vip - 30%할인
                 if (grade == "SILVER") {
-                    price = (int)(0.9 * (float)price);
+                    price = (int)(1 * (float)price);
                 }
                 else if (grade == "GOLD") {
-                    price = (int)(0.8 * (float)price);
+                    price = (int)(0.9 * (float)price);
                 }
                 else if (grade == "VIP") {
                     price = (int)(0.7 * (float)price);
                 }
                 
-                cout << "\tName: " << viewerArray[loginIndex].getName() << " ID: " << viewerArray[loginIndex].getID() << " Grade: " << viewerArray[loginIndex].getMembership() << " Price: " << price;
-                cout << " select: Y or N: ";
+                cout << "\n\t이름: " << viewerArray[loginIndex].getName() << " ID: " << viewerArray[loginIndex].getID() << endl;
+                if (grade == "SILVER")
+                    cout << "\t" << viewerArray[loginIndex].getMembership() << " 등급\n" << "\t가격: " << price;
+                else if (grade == "GOLD")
+                    cout << "\t" << viewerArray[loginIndex].getMembership() << " 등급 혜택이 적용되었습니다 - 할인률 10%\n" << "\t가격: " << price << endl;
+                else if (grade == "VIP")
+                    cout << "\t" << viewerArray[loginIndex].getMembership() << " 등급 혜택이 적용되었습니다 - 할인률 30%\n" << "\t가격: " << price << endl;
+
+                cout << "\n이 영화를 대여하시겠습니까?(Y/N) " << endl;
+
                 char cmd;
                 cin >> cmd;
 
@@ -385,14 +453,14 @@ void System::searchMovie()
                 }
             }
             else {
-                cout << "\tborrow is not possible" << endl;
+                cout << "\t이미 대여가 된 영화입니다." << endl;
             }
             break;
         }
     }
 
     if (i == (int)movieArray.size()) {
-        cout << "not found movie " << endl;
+        cout << "해당 영화를 찾을 수 없습니다. " << endl;
     }
 }
 
@@ -401,15 +469,15 @@ void System::returnMovie()
     vector<string> rentList = viewerArray[loginIndex].getRentList();
 
     if ((int)rentList.size() == 0) {
-        cout << "\trent movie is not exist\n" << endl;
+        cout << "\t대여한 영화가 없습니다." << endl;
     }
     else {
 
-        cout << "\t<Rent Movie List>" << endl << endl;
+        cout << "\t<대여 영화 목록>" << endl << endl;
         for (int i = 0; i < (int)rentList.size(); i++) {
             cout << i << ") " << rentList[i] << endl;
         }
-        cout << "\tselect rent movie (0 ~ " << rentList.size() - 1 << ")" << endl;
+        cout << "\t반납할 영화 번호를 입력하세요 (0 ~ " << rentList.size() - 1 << ")" << endl;
 
         int rentIndex = 0;
         cin >> rentIndex;
@@ -430,15 +498,15 @@ void System::returnMovie()
 
 void System::registerMember()
 {
-    cout << "\tinput name: ";
+    cout << "\t이름을 입력하세요: ";
     string name;
     cin >> name;
 
-    cout << "\tinput id: ";
+    cout << "\t아이디를 입력하세요: ";
     string id;
     cin >> id;
 
-    cout << "\tinput password: ";
+    cout << "\t비밀번호를 입력하세요: ";
     string pwd;
     cin >> pwd;
 
@@ -446,7 +514,7 @@ void System::registerMember()
     viewer.setName(name);
     viewer.setID(id);
     viewer.setPassword(pwd);
-    viewer.setMembership("SILVER");
+    viewer.setMembership("SILVER");  // 기본 등급 -> SILVER
 
     viewerArray.push_back(viewer);
     saveMemberInfo();
@@ -496,7 +564,7 @@ void System::run()
                     cin >> viewerCmd;
 
                     if (viewerCmd == '1') {
-                        viewMemberInfo();
+                        viewMyInfo();
                     }
                     else if (viewerCmd == '2') {
                         searchMovie();

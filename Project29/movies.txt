@@ -1,7 +1,7 @@
-Collateral,2004,MichaelMann,Tom Cruise,3000,Y
 SpiderMan,2021,John,Tom HOLAND,2000,Y
 OnePiece,1997,Oda,lufy,3000,Y
 Superman,2004,Richard Donner,kavil,3000,N
-BlackAdam,2022,Jaume Collet-Serra,Dwatbe Johnson,3000,N
+BlackAdam,2022,Jaume Collet-Serra,Dwatbe Johnson,3000,Y
 Doctor Strange,2022,Doctor,Jo,5000,N
 aa aa,2022,ddd,eee,3000,N
+±ØÇÑÁ÷¾÷,2019,ÀÌº´Çå,·ù½Â·æ,3500,Y

@@ -68,9 +68,9 @@ public:
 
 	}
 	Viewer(string name, string uid, string password, string membership);
-	void setMembership(string memberShip);
+	void setMembership(string memberShip);	// 등급 설정
     string getMembership();
-	void lentMovie(string mov) {
+	void lentMovie(string mov) {	// 영화 대여
 		lentMovieList.push_back(mov);
 	}
 
@@ -121,21 +121,23 @@ public:
 	void initObject(fstream& f, vector<vector<string>>& result);
 	void fileCheck(fstream& f);
 
-	void addMovie();
-	void deleteMovie();
-	void changeMembershipGrade();
+	void addMovie();	// 관리자 - 영화 추가
+	void deleteMovie();	// 관리자 - 영화 삭제
+	void changeMembershipGrade();	// 관리자 - 회원 등급 수정
 
-	void viewMemberInfo();
-	void saveMemberInfo();
-	void printAllMovieInfo();
-	void saveAllMovieInfo();
+	void viewMemberInfo();	// 모든 회원정보 보기
+	void viewMyInfo();		// 내 회원정보 보기
+	void changeMyinfo();		// 회원정보 수정
+	void saveMemberInfo();	// user.txt에 유저 정보 추가
+	void printAllMovieInfo();	// 모든 영화정보 출력
+	void saveAllMovieInfo();	// movie.txt에 영화 정보 추가
 
-	void searchMovie();
-	void returnMovie();
-	void MainMenu();
-	void Menu();
-	void AdminMenu();
+	void searchMovie();	// 영화 검색(대여 기능도 여기 포함)
+	void returnMovie();	// 영화 반납
+	void MainMenu();	// 맨 처음 메뉴
+	void Menu();	// 로그인 후 메뉴
+	void AdminMenu();	// 관리자 모드
 
-	void registerMember();
+	void registerMember();	// 회원가입 유저 추가
 };
 #endif

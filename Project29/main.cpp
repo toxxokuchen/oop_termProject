@@ -5,6 +5,7 @@
 
 int main() {
 	System*  pSystem = new System();
+	cout << "\n\n   ===== Movie World =====" << endl;
 	pSystem->run();
 	delete pSystem;
 
